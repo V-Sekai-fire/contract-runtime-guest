@@ -6,11 +6,15 @@ The godot-sandbox runtime the stage guest ELFs share: sandbox API, compute dispa
 
 A guest repository builds its RISC-V ELF against this runtime by including `cmake/guest_runtime.cmake` after `project()`, with the toolchain from `repository-riscv64-sysroot`. The runtime finds the repositories it builds against as sibling checkouts at their goal-manifest paths.
 
-## Build and check
+## Build and run
 
     elixir tools/check_standalone.exs --sysroot=<repository-riscv64-sysroot>
 
 It builds a standalone guest through the same module and checks the ELF, with a control for each check. `RISCV64_SYSROOT` can stand in for `--sysroot`, and `cmake`, `ninja`, `clang++` and `ld.lld` must be on `PATH`.
+
+## Status
+
+In use by the guest repositories. It is a library, so it releases no ELF. The `tests` workflow builds and checks a standalone guest.
 
 ## Licence
 
