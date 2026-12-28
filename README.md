@@ -1,4 +1,4 @@
-# contract-guest-runtime
+# contract-runtime-guest
 
 The godot-sandbox runtime the stage guest ELFs share: sandbox API, compute dispatch, fibers, a reduced engine core and the shader runtime.
 
